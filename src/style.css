@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: theme('colors.background');
+    color: theme('colors.on-background');
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: theme('colors.background');
+}
+::-webkit-scrollbar-thumb {
+  background: theme('colors.surface-container-high');
+  border-radius: 9999px;
+  border: 2px solid theme('colors.background');
+}
+::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.neon-glow');
+}
+
+/* Premium Bento Grid Styles (Desktop) */
+.bento-grid {
+  display: flex;
+  gap: theme('spacing.gutter');
+  height: 600px;
+}
+
+.bento-item {
+  flex: 1;
+  transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.bento-item:hover {
+  flex: 3.5;
+  border-color: rgba(0, 122, 255, 0.3);
+  box-shadow: 0 0 40px rgba(0, 122, 255, 0.15);
+}
+
+.bento-content {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1) 0.2s;
+}
+
+.bento-item:hover .bento-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bento-label {
+  transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.bento-item:hover .bento-label {
+  opacity: 0.2;
+}
+
+/* Micro-animations and utility effects */
+.zoom-hover {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.zoom-hover:hover {
+  transform: scale(1.05);
+}
+
+/* Scroll reveal class */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.scroll-reveal.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Neon glow pulsate keyframes */
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 122, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(0, 122, 255, 0.6);
+  }
+}
+
+.glow-pulsate {
+  animation: neon-pulse 3s infinite ease-in-out;
+}

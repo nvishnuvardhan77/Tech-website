@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>TECHSPEC - Next-Gen Electronics</title>
+  
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+
+  <!-- Main Stylesheet (Vite will compile Tailwind here) -->
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="font-body-md text-body-md antialiased bg-background text-on-background selection:bg-neon-glow selection:text-white overflow-x-hidden">
+
+  <!-- TopNavBar -->
+  <nav class="w-full sticky top-0 backdrop-blur-xl border-b border-white/10 bg-surface-glass z-40 transition-all duration-300" id="navbar">
+    <div class="flex justify-between items-center w-full px-margin-desktop py-4 mx-auto">
+      <div class="flex items-center gap-8">
+        <a class="font-display-lg text-headline-md font-bold text-primary tracking-tighter hover:opacity-90 transition-opacity" href="/">TECHSPEC</a>
+        <div class="hidden md:flex items-center gap-6">
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-caps text-label-caps" href="#categories">Mobiles</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-caps text-label-caps" href="#categories">Laptops</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-caps text-label-caps" href="#categories">TVs</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-caps text-label-caps" href="#process">Our Process</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-caps text-label-caps" href="#support">Support</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <!-- Search Button (Interactive) -->
+        <button class="text-on-surface-variant hover:text-neon-glow transition-colors duration-300 p-2 relative" id="search-btn" aria-label="Search">
+          <span class="material-symbols-outlined align-middle">search</span>
+        </button>
+        <!-- Build Yours CTA -->
+        <button class="bg-neon-glow text-white font-button-text text-button-text uppercase px-6 py-3 hover:bg-primary-fixed-dim transition-all duration-300 rounded-full border-none shadow-[0_0_20px_rgba(0,122,255,0.3)] hover:shadow-[0_0_30px_rgba(0,122,255,0.5)] active:scale-95 btn-build-yours">
+          Build Yours
+        </button>
+        <!-- Mobile Menu Toggle -->
+        <button class="md:hidden text-on-surface-variant hover:text-primary p-2" id="mobile-menu-toggle" aria-label="Toggle Menu">
+          <span class="material-symbols-outlined align-middle">menu</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Interactive Search Overlay -->
+  <div class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300" id="search-overlay">
+    <div class="absolute top-8 right-8">
+      <button class="text-on-surface-variant hover:text-primary p-2" id="close-search">
+        <span class="material-symbols-outlined text-3xl">close</span>
+      </button>
+    </div>
+    <div class="w-full max-w-2xl px-6 flex flex-col gap-4">
+      <div class="relative">
+        <input type="text" id="search-input" placeholder="Type to search specs, products..." class="w-full bg-surface-container border-b-2 border-white/20 focus:border-neon-glow text-primary text-xl px-4 py-4 outline-none transition-colors font-body-lg">
+        <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-2xl">search</span>
+      </div>
+      <p class="text-on-surface-variant/60 font-label-caps text-xs tracking-widest pl-4">PRESS ENTER TO SEARCH OR ESC TO CLOSE</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative min-h-[95vh] flex items-center justify-center overflow-hidden px-margin-mobile md:px-margin-desktop py-section-gap">
+      <div class="absolute inset-0 z-0">
+        <!-- Live High-Resolution Tech Banner -->
+        <img alt="Premium high-end electronics hero banner featuring a sleek laptop, a flagship smartphone, and a thin OLED TV on a minimalist dark tech background." 
+             class="w-full h-full object-cover opacity-40 mix-blend-luminosity scale-105" 
+             src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHroMkxd6myR1A_4gmfvw1f1nOgM3P6y1yyUZdj7O2vIV1AAoI69r5Q7Fd3GYrSqMHmoGPnqAMCf944rmImxu_Gelzyjsj1y0PFminMBD7QVXEvnp1McC1TLndlBpo7UWB6BZ3nLvBpDEiPCCHeHyj77V_KIan3tO3qRB0cmTol20agJepzWYOjUWTYc7v1EdD0Y5uz7gVATEPK8J_68IHvUiuMOQ1STXCnv0JqF89Rq0IT9MT1qzh0WARCstTcZwiwF7XZD2hnA">
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+      </div>
+      <div class="relative z-10 text-center max-w-5xl mx-auto flex flex-col items-center px-4">
+        <span class="font-label-caps text-label-caps border border-neon-glow/30 px-6 py-2 mb-8 inline-block bg-surface-glass backdrop-blur-md tracking-widest text-primary text-body-lg">
+          NEW ARRIVALS 2026
+        </span>
+        <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-8 leading-tight tracking-tight">
+          Next-Gen Electronics <br class="hidden md:block"> for Every Ambition
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-3xl">
+          Engineered for creators, developers, and power users who demand absolute performance. Experience fluid visuals, ultra-high-density comparative layouts, and raw compute power.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-6">
+          <button class="bg-neon-glow text-white font-button-text text-button-text uppercase px-12 py-5 hover:bg-primary-fixed-dim transition-all duration-300 rounded-full shadow-[0_0_30px_rgba(0,122,255,0.4)] active:scale-95 btn-build-yours">
+            Order Now
+          </button>
+          <a href="#categories" class="bg-transparent border border-white/20 text-primary font-button-text text-button-text uppercase px-12 py-5 hover:bg-white/10 transition-all duration-300 rounded-full backdrop-blur-sm hover:border-white/40 active:scale-95 text-center flex items-center justify-center">
+            View Specs
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future-Proof Your Life (Gadget Cards) -->
+    <section class="px-margin-mobile md:px-margin-desktop py-section-gap bg-surface-container-lowest overflow-hidden" id="categories">
+      <div class="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div class="max-w-2xl">
+          <h2 class="font-headline-lg text-headline-lg text-primary mb-6">Future-Proof Your Life</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            Discover our curated selection of flagship devices designed to elevate your productivity and entertainment.
+          </p>
+        </div>
+        <div class="hidden md:flex gap-2 items-center text-on-surface-variant/40 font-label-caps text-[10px]">
+          <span class="tracking-widest">EXPAND VIEW</span>
+          <span class="material-symbols-outlined text-sm">chevron_right</span>
+        </div>
+      </div>
+
+      <!-- Bento Grid (Desktop) -->
+      <div class="bento-grid hidden md:flex">
+        <!-- Category 1 - Smartphones -->
+        <div class="bento-item group bg-surface cursor-pointer rounded-lg overflow-hidden" data-category="smartphones">
+          <img alt="A flagship modern smartphone with a vibrant screen, floating in a futuristic abstract space." 
+               class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-all duration-1000 group-hover:scale-110" 
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ_g2G6uo2d4kWL2XiiCCMEuKy6KHCoU12LBgjRYVeKS5Whheqj1Bh6jJzT74yBWYppeSLxE6C2lmyTwQoqiuDusLQfS4yMuQf23tQE5MGLmBOWg3bhUrGMJsJs3yk8cfXlDFBund7PY3lZQXDVeZdv23qnAJSG90KvpGtLT6MTxJ9LruuNMsKcfWToUqAuqVijEc0-pcTqErbDFyKEMmHcMHpYT_MszH-DLe_7U6IZDFUZYqAkgtB00m5nB7iLd4JMYLvsyKScQ">
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-onyx via-deep-onyx/40 to-transparent"></div>
+          <div class="absolute bottom-8 left-8 bento-label group-hover:opacity-0 transition-opacity">
+            <h3 class="font-headline-md text-headline-md text-primary whitespace-nowrap">Smartphones</h3>
+          </div>
+          <div class="bento-content absolute inset-0 p-12 flex flex-col justify-end bg-black/40">
+            <span class="font-label-caps text-label-caps text-neon-glow mb-4">MOBILE SERIES</span>
+            <h3 class="font-headline-lg text-headline-lg text-primary mb-4">Smartphones</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-8 leading-relaxed">
+              Flagship models featuring unrivaled speed, pro-grade cameras, and industry-leading displays.
+            </p>
+            <button class="bg-white text-black font-button-text text-button-text uppercase px-8 py-3 w-fit rounded-full transition-all hover:bg-neon-glow hover:text-white btn-build-yours" data-device-type="smartphone">
+              Order Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Category 2 - Laptops -->
+        <div class="bento-item group bg-surface cursor-pointer rounded-lg overflow-hidden" data-category="laptops">
+          <img alt="A high-end professional laptop on a clean office desk, minimalist aesthetic." 
+               class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-all duration-1000 group-hover:scale-110" 
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnYQ5qddthGdZjhMzarufomW-dXnP03GCNDDcEPtDwFD8HbpviXoyxAFp_H8LjWlPJi7JVJlvCfONezT-qkuLETL04da3j7EcjS4r2mnyIaQcs1nBJoBxzV4vbKEWJMBNUOVLjVKWYDGJwgXtKjlgJwbXVLieQa3jLKgAXQDlyT7eqcX3GouTUuIIaoiBTNQcMIWs4LSu8PORrNYHyDHaXkir0-1TQxSAEivltP7ywIGmYOiqp7PTqorLEZu-lICmBNaItz1rRhA">
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-onyx via-deep-onyx/40 to-transparent"></div>
+          <div class="absolute bottom-8 left-8 bento-label group-hover:opacity-0 transition-opacity">
+            <h3 class="font-headline-md text-headline-md text-primary whitespace-nowrap">Laptops</h3>
+          </div>
+          <div class="bento-content absolute inset-0 p-12 flex flex-col justify-end bg-black/40">
+            <span class="font-label-caps text-label-caps text-neon-glow mb-4">WORKSTATION</span>
+            <h3 class="font-headline-lg text-headline-lg text-primary mb-4">Laptops</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-8 leading-relaxed">
+              Pro performance meets sleek minimalist design. Engineered for creators and power users.
+            </p>
+            <button class="bg-white text-black font-button-text text-button-text uppercase px-8 py-3 w-fit rounded-full transition-all hover:bg-neon-glow hover:text-white btn-build-yours" data-device-type="laptop">
+              Order Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Category 3 - Premium TVs -->
+        <div class="bento-item group bg-surface cursor-pointer rounded-lg overflow-hidden" data-category="tvs">
+          <img alt="A large ultra-thin premium 8K TV in a modern minimalist living room, cinematic quality." 
+               class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-all duration-1000 group-hover:scale-110" 
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWY-hl-3Ev60_XFyLkOnWbfTDW3vWqOQmzQUQM5GPRUL7N5p9S-mkE0HqAQv3bowOvI8IeC58amgGrA5fl1q9L99z47BIOHmztVwo-LJvX74-uK_YABTlx5X7e5vcR9SaxaK9Sf_weiHxHEytsfzaOzH2t2IzubwWoyfryhEwi1fMiKYimAWDAdIy9M1J9ZOrc5E96U-60XEf8PrW54Du7IaLilRy6TJw0jQrVyPAIYOAJrXN0HlVEAI6lR-80R_I-j_QKHlL1CA">
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-onyx via-deep-onyx/40 to-transparent"></div>
+          <div class="absolute bottom-8 left-8 bento-label group-hover:opacity-0 transition-opacity">
+            <h3 class="font-headline-md text-headline-md text-primary whitespace-nowrap">Premium TVs</h3>
+          </div>
+          <div class="bento-content absolute inset-0 p-12 flex flex-col justify-end bg-black/40">
+            <span class="font-label-caps text-label-caps text-neon-glow mb-4">ENTERTAINMENT</span>
+            <h3 class="font-headline-lg text-headline-lg text-primary mb-4">Premium TVs</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-8 leading-relaxed">
+              Cinematic 8K immersion. Experience breathtaking detail and color accuracy in your home.
+            </p>
+            <button class="bg-white text-black font-button-text text-button-text uppercase px-8 py-3 w-fit rounded-full transition-all hover:bg-neon-glow hover:text-white btn-build-yours" data-device-type="tv">
+              Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Fallback Grid -->
+      <div class="grid grid-cols-1 gap-6 md:hidden">
+        <div class="group relative overflow-hidden border border-white/10 bg-surface cursor-pointer h-[350px] rounded-lg btn-build-yours" data-device-type="smartphone">
+          <img alt="Smartphone" class="absolute inset-0 w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ_g2G6uo2d4kWL2XiiCCMEuKy6KHCoU12LBgjRYVeKS5Whheqj1Bh6jJzT74yBWYppeSLxE6C2lmyTwQoqiuDusLQfS4yMuQf23tQE5MGLmBOWg3bhUrGMJsJs3yk8cfXlDFBund7PY3lZQXDVeZdv23qnAJSG90KvpGtLT6MTxJ9LruuNMsKcfWToUqAuqVijEc0-pcTqErbDFyKEMmHcMHpYT_MszH-DLe_7U6IZDFUZYqAkgtB00m5nB7iLd4JMYLvsyKScQ">
+          <div class="absolute bottom-0 left-0 p-8 w-full bg-gradient-to-t from-black via-black/70 to-transparent">
+            <h3 class="font-headline-md text-headline-md text-primary mb-2">Smartphones</h3>
+            <span class="text-neon-glow font-button-text text-[12px] uppercase tracking-wider">Configure Now →</span>
+          </div>
+        </div>
+        <div class="group relative overflow-hidden border border-white/10 bg-surface cursor-pointer h-[350px] rounded-lg btn-build-yours" data-device-type="laptop">
+          <img alt="Laptop" class="absolute inset-0 w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnYQ5qddthGdZjhMzarufomW-dXnP03GCNDDcEPtDwFD8HbpviXoyxAFp_H8LjWlPJi7JVJlvCfONezT-qkuLETL04da3j7EcjS4r2mnyIaQcs1nBJoBxzV4vbKEWJMBNUOVLjVKWYDGJwgXtKjlgJwbXVLieQa3jLKgAXQDlyT7eqcX3GouTUuIIaoiBTNQcMIWs4LSu8PORrNYHyDHaXkir0-1TQxSAEivltP7ywIGmYOiqp7PTqorLEZu-lICmBNaItz1rRhA">
+          <div class="absolute bottom-0 left-0 p-8 w-full bg-gradient-to-t from-black via-black/70 to-transparent">
+            <h3 class="font-headline-md text-headline-md text-primary mb-2">Laptops</h3>
+            <span class="text-neon-glow font-button-text text-[12px] uppercase tracking-wider">Configure Now →</span>
+          </div>
+        </div>
+        <div class="group relative overflow-hidden border border-white/10 bg-surface cursor-pointer h-[350px] rounded-lg btn-build-yours" data-device-type="tv">
+          <img alt="Premium TV" class="absolute inset-0 w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWY-hl-3Ev60_XFyLkOnWbfTDW3vWqOQmzQUQM5GPRUL7N5p9S-mkE0HqAQv3bowOvI8IeC58amgGrA5fl1q9L99z47BIOHmztVwo-LJvX74-uK_YABTlx5X7e5vcR9SaxaK9Sf_weiHxHEytsfzaOzH2t2IzubwWoyfryhEwi1fMiKYimAWDAdIy9M1J9ZOrc5E96U-60XEf8PrW54Du7IaLilRy6TJw0jQrVyPAIYOAJrXN0HlVEAI6lR-80R_I-j_QKHlL1CA">
+          <div class="absolute bottom-0 left-0 p-8 w-full bg-gradient-to-t from-black via-black/70 to-transparent">
+            <h3 class="font-headline-md text-headline-md text-primary mb-2">Premium TVs</h3>
+            <span class="text-neon-glow font-button-text text-[12px] uppercase tracking-wider">Configure Now →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Process -->
+    <section class="px-margin-mobile md:px-margin-desktop py-section-gap" id="process">
+      <div class="text-center mb-20 max-w-4xl mx-auto px-4">
+        <h2 class="font-headline-lg text-headline-lg text-primary mb-6">How We Select the Best Tech</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          We don't just sell electronics. We curate high-performance ecosystems designed to work flawlessly together. Our selection process is rigorous, technical, and uncompromising.
+        </p>
+      </div>
+
+      <!-- Bento Grid Steps -->
+      <div class="bento-grid hidden md:flex">
+        <!-- Step 01 -->
+        <div class="bento-item group bg-surface-container-low cursor-pointer border border-white/5 overflow-hidden rounded-lg" data-step="1">
+          <div class="absolute inset-0 flex items-center justify-center opacity-5 group-hover:opacity-10 transition-opacity duration-1000">
+            <span class="material-symbols-outlined text-[200px] select-none">verified</span>
+          </div>
+          <div class="absolute top-12 left-12 bento-label">
+            <span class="font-label-caps text-label-caps text-neon-glow tracking-[0.2em]">STEP 01</span>
+          </div>
+          <div class="absolute bottom-12 left-12 bento-label group-hover:opacity-0 transition-opacity">
+            <h3 class="font-headline-md text-headline-md text-primary">Curated Selection</h3>
+          </div>
+          <div class="bento-content absolute inset-0 p-12 flex flex-col justify-end bg-neon-glow/5 border-l-2 border-neon-glow shadow-[inset_10px_0_30px_rgba(0,122,255,0.1)]">
+            <span class="font-label-caps text-label-caps text-neon-glow mb-4">QUALITY CONTROL</span>
+            <h3 class="font-headline-lg text-headline-lg text-primary mb-4">Curated Selection</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-8 leading-relaxed">
+              We source only flagship and pro-tier models from top global manufacturers, ensuring baseline excellence across our entire catalog.
+            </p>
+            <button class="bg-primary text-background font-button-text text-button-text uppercase px-8 py-3 w-fit rounded-full hover:bg-neon-glow hover:text-white transition-colors btn-learn-more" data-step-id="1">
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="bento-item group bg-surface-container-low cursor-pointer border border-white/5 overflow-hidden rounded-lg" data-step="2">
+          <div class="absolute inset-0 flex items-center justify-center opacity-5 group-hover:opacity-10 transition-opacity duration-1000">
+            <span class="material-symbols-outlined text-[200px] select-none">monitoring</span>
+          </div>
+          <div class="absolute top-12 left-12 bento-label">
+            <span class="font-label-caps text-label-caps text-neon-glow tracking-[0.2em]">STEP 02</span>
+          </div>
+          <div class="absolute bottom-12 left-12 bento-label group-hover:opacity-0 transition-opacity">
+            <h3 class="font-headline-md text-headline-md text-primary">Performance Testing</h3>
+          </div>
+          <div class="bento-content absolute inset-0 p-12 flex flex-col justify-end bg-neon-glow/5 border-l-2 border-neon-glow shadow-[inset_10px_0_30px_rgba(0,122,255,0.1)]">
+            <span class="font-label-caps text-label-caps text-neon-glow mb-4">STRESS ANALYSIS</span>
+            <h3 class="font-headline-lg text-headline-lg text-primary mb-4">Performance Testing</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-8 leading-relaxed">
+              Every product line undergoes rigorous internal testing for thermal management, battery longevity, and UI fluidity in real-world scenarios.
+            </p>
+            <button class="bg-primary text-background font-button-text text-button-text uppercase px-8 py-3 w-fit rounded-full hover:bg-neon-glow hover:text-white transition-colors btn-learn-more" data-step-id="2">
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="bento-item group bg-surface-container-low cursor-pointer border border-white/5 overflow-hidden rounded-lg" data-step="3">
+          <div class="absolute inset-0 flex items-center justify-center opacity-5 group-hover:opacity-10 transition-opacity duration-1000">
+            <span class="material-symbols-outlined text-[200px] select-none">support_agent</span>
+          </div>
+          <div class="absolute top-12 left-12 bento-label">
+            <span class="font-label-caps text-label-caps text-neon-glow tracking-[0.2em]">STEP 03</span>
+          </div>
+          <div class="absolute bottom-12 left-12 bento-label group-hover:opacity-0 transition-opacity">
+            <h3 class="font-headline-md text-headline-md text-primary">Guaranteed Support</h3>
+          </div>
+          <div class="bento-content absolute inset-0 p-12 flex flex-col justify-end bg-neon-glow/5 border-l-2 border-neon-glow shadow-[inset_10px_0_30px_rgba(0,122,255,0.1)]">
+            <span class="font-label-caps text-label-caps text-neon-glow mb-4">POST-PURCHASE</span>
+            <h3 class="font-headline-lg text-headline-lg text-primary mb-4">Guaranteed Support</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-8 leading-relaxed">
+              Our certified technicians provide 24/7 priority support and next-day replacement for any hardware failures. We stand by what we sell.
+            </p>
+            <button class="bg-primary text-background font-button-text text-button-text uppercase px-8 py-3 w-fit rounded-full hover:bg-neon-glow hover:text-white transition-colors btn-learn-more" data-step-id="3">
+              Learn More
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Step Cards -->
+      <div class="grid grid-cols-1 gap-8 md:hidden px-4">
+        <div class="border border-white/10 bg-surface-container-low p-8 flex flex-col h-full rounded-lg hover:border-neon-glow/30 transition-all duration-300">
+          <span class="font-label-caps text-label-caps text-neon-glow mb-6">STEP 01</span>
+          <h3 class="font-headline-md text-headline-md text-primary mb-4">Curated Selection</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            We source only flagship and pro-tier models from top global manufacturers, ensuring baseline excellence.
+          </p>
+        </div>
+        <div class="border border-white/10 bg-surface-container-low p-8 flex flex-col h-full rounded-lg hover:border-neon-glow/30 transition-all duration-300">
+          <span class="font-label-caps text-label-caps text-neon-glow mb-6">STEP 02</span>
+          <h3 class="font-headline-md text-headline-md text-primary mb-4">Performance Testing</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            Every product line undergoes rigorous internal testing for thermal management and UI fluidity.
+          </p>
+        </div>
+        <div class="border border-white/10 bg-surface-container-low p-8 flex flex-col h-full rounded-lg hover:border-neon-glow/30 transition-all duration-300">
+          <span class="font-label-caps text-label-caps text-neon-glow mb-6">STEP 03</span>
+          <h3 class="font-headline-md text-headline-md text-primary mb-4">Guaranteed Support</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            Our certified technicians provide 24/7 priority support and next-day replacement.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-deep-onyx border-t border-white/5 w-full" id="support">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-section-gap w-full">
+      <div class="col-span-1">
+        <a class="font-display-lg text-headline-md font-bold text-primary mb-4 block tracking-tighter" href="/">TECHSPEC</a>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">
+          High-performance digital products and electronics for the modern professional.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-label-caps text-label-caps text-primary mb-6 uppercase tracking-wider">Legal</h4>
+        <ul class="space-y-4">
+          <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-neon-glow transition-colors duration-200" href="#">Privacy Policy</a></li>
+          <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-neon-glow transition-colors duration-200" href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-label-caps text-label-caps text-primary mb-6 uppercase tracking-wider">Support</h4>
+        <ul class="space-y-4">
+          <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-neon-glow transition-colors duration-200" href="#">Shipping Info</a></li>
+          <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-neon-glow transition-colors duration-200" href="#">Recycling Program</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-label-caps text-label-caps text-primary mb-6 uppercase tracking-wider">Connect</h4>
+        <div class="flex gap-4">
+          <a class="text-on-surface-variant hover:text-neon-glow transition-colors p-3 border border-white/10 hover:border-neon-glow/50 bg-surface-glass backdrop-blur-sm rounded-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all" href="mailto:support@techspec.engineering" aria-label="Mail Support">
+            <span class="material-symbols-outlined">mail</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/5 px-margin-desktop py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="font-label-caps text-label-caps text-on-surface-variant/50">
+        © 2026 TECHSPEC ENGINEERING. ALL RIGHTS RESERVED.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Slide-over Workstation Configurator Drawer -->
+  <div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0 pointer-events-none" id="drawer-overlay">
+    <div class="fixed top-0 right-0 h-full w-full max-w-lg bg-surface-container border-l border-white/10 p-8 flex flex-col justify-between shadow-2xl translate-x-full transition-transform duration-300 ease-out overflow-y-auto" id="configurator-drawer">
+      <div>
+        <!-- Drawer Header -->
+        <div class="flex justify-between items-center pb-6 border-b border-white/10">
+          <div>
+            <span class="font-label-caps text-label-caps text-neon-glow text-xs">WORKSTATION CONFIGURATOR</span>
+            <h2 class="font-headline-md text-headline-md text-primary mt-1">Configure Your Spec</h2>
+          </div>
+          <button class="text-on-surface-variant hover:text-primary p-2" id="close-drawer" aria-label="Close Drawer">
+            <span class="material-symbols-outlined text-2xl">close</span>
+          </button>
+        </div>
+
+        <!-- Customizer Forms -->
+        <div class="space-y-8 py-8">
+          <!-- Step 1: Device Type -->
+          <div class="space-y-3">
+            <label class="font-label-caps text-label-caps text-primary text-xs block">01 / CHOOSE PLATFORM</label>
+            <div class="grid grid-cols-3 gap-3">
+              <button class="flex flex-col items-center justify-center p-4 border border-neon-glow bg-neon-glow/10 text-primary rounded-lg transition-all text-center option-btn active" data-option="platform" data-value="laptop" data-price="1499">
+                <span class="material-symbols-outlined text-2xl mb-2">laptop</span>
+                <span class="font-button-text text-xs">LAPTOP</span>
+                <span class="text-[10px] text-on-surface-variant mt-1">$1,499</span>
+              </button>
+              <button class="flex flex-col items-center justify-center p-4 border border-white/10 bg-transparent text-on-surface-variant hover:border-white/20 rounded-lg transition-all text-center option-btn" data-option="platform" data-value="desktop" data-price="1999">
+                <span class="material-symbols-outlined text-2xl mb-2">desktop_windows</span>
+                <span class="font-button-text text-xs">DESKTOP</span>
+                <span class="text-[10px] text-on-surface-variant mt-1">$1,999</span>
+              </button>
+              <button class="flex flex-col items-center justify-center p-4 border border-white/10 bg-transparent text-on-surface-variant hover:border-white/20 rounded-lg transition-all text-center option-btn" data-option="platform" data-value="tv" data-price="2499">
+                <span class="material-symbols-outlined text-2xl mb-2">tv</span>
+                <span class="font-button-text text-xs">8K TV</span>
+                <span class="text-[10px] text-on-surface-variant mt-1">$2,499</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Processor -->
+          <div class="space-y-3">
+            <label class="font-label-caps text-label-caps text-primary text-xs block">02 / PROCESSOR ARCHITECTURE</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button class="flex justify-between items-center p-4 border border-neon-glow bg-neon-glow/10 text-primary rounded-lg transition-all option-btn active" data-option="cpu" data-value="base" data-price="0">
+                <div class="text-left">
+                  <span class="font-button-text text-xs block">Pro Edition</span>
+                  <span class="text-[10px] text-on-surface-variant">Core i9 / M3 Max</span>
+                </div>
+                <span class="text-xs text-primary">+$0</span>
+              </button>
+              <button class="flex justify-between items-center p-4 border border-white/10 bg-transparent text-on-surface-variant hover:border-white/20 rounded-lg transition-all option-btn" data-option="cpu" data-value="ultra" data-price="400">
+                <div class="text-left">
+                  <span class="font-button-text text-xs block">Ultra Extreme</span>
+                  <span class="text-[10px] text-on-surface-variant">Threadripper / M3 Ultra</span>
+                </div>
+                <span class="text-xs text-primary">+$400</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Memory -->
+          <div class="space-y-3">
+            <label class="font-label-caps text-label-caps text-primary text-xs block">03 / UNIFIED MEMORY</label>
+            <div class="grid grid-cols-3 gap-3">
+              <button class="p-3 border border-neon-glow bg-neon-glow/10 text-primary rounded-lg transition-all option-btn active" data-option="ram" data-value="32gb" data-price="0">
+                <span class="font-button-text text-xs block font-bold">32 GB</span>
+                <span class="text-[9px] text-on-surface-variant">Included</span>
+              </button>
+              <button class="p-3 border border-white/10 bg-transparent text-on-surface-variant hover:border-white/20 rounded-lg transition-all option-btn" data-option="ram" data-value="64gb" data-price="200">
+                <span class="font-button-text text-xs block font-bold">64 GB</span>
+                <span class="text-[9px] text-primary">+$200</span>
+              </button>
+              <button class="p-3 border border-white/10 bg-transparent text-on-surface-variant hover:border-white/20 rounded-lg transition-all option-btn" data-option="ram" data-value="128gb" data-price="500">
+                <span class="font-button-text text-xs block font-bold">128 GB</span>
+                <span class="text-[9px] text-primary">+$500</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Storage -->
+          <div class="space-y-3">
+            <label class="font-label-caps text-label-caps text-primary text-xs block">04 / NVMe SSD STORAGE</label>
+            <div class="grid grid-cols-3 gap-3">
+              <button class="p-3 border border-neon-glow bg-neon-glow/10 text-primary rounded-lg transition-all option-btn active" data-option="storage" data-value="1tb" data-price="0">
+                <span class="font-button-text text-xs block font-bold">1 TB</span>
+                <span class="text-[9px] text-on-surface-variant">Included</span>
+              </button>
+              <button class="p-3 border border-white/10 bg-transparent text-on-surface-variant hover:border-white/20 rounded-lg transition-all option-btn" data-option="storage" data-value="2tb" data-price="150">
+                <span class="font-button-text text-xs block font-bold">2 TB</span>
+                <span class="text-[9px] text-primary">+$150</span>
+              </button>
+              <button class="p-3 border border-white/10 bg-transparent text-on-surface-variant hover:border-white/20 rounded-lg transition-all option-btn" data-option="storage" data-value="4tb" data-price="400">
+                <span class="font-button-text text-xs block font-bold">4 TB</span>
+                <span class="text-[9px] text-primary">+$400</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer with Pricing and checkout -->
+      <div class="border-t border-white/10 pt-6 mt-6 bg-surface-container sticky bottom-0">
+        <div class="flex justify-between items-center mb-6">
+          <span class="font-label-caps text-label-caps text-on-surface-variant text-xs">ESTIMATED TOTAL</span>
+          <span class="font-display-lg text-headline-md text-primary" id="total-price">$1,499</span>
+        </div>
+        <button class="w-full bg-neon-glow text-white font-button-text text-button-text uppercase py-4 rounded-full shadow-[0_0_20px_rgba(0,122,255,0.3)] hover:bg-primary-fixed-dim transition-all duration-300" id="btn-submit-config">
+          Confirm & Reserve Spec
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Mobile Menu Drawer -->
+  <div class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 transition-opacity duration-300 opacity-0 pointer-events-none md:hidden" id="mobile-menu-overlay">
+    <div class="fixed top-0 left-0 h-full w-4/5 max-w-xs bg-background p-8 flex flex-col justify-between -translate-x-full transition-transform duration-300 ease-out" id="mobile-menu">
+      <div class="space-y-12">
+        <div class="flex justify-between items-center">
+          <a class="font-display-lg text-headline-md font-bold text-primary tracking-tighter" href="/">TECHSPEC</a>
+          <button class="text-on-surface-variant hover:text-primary p-2" id="close-mobile-menu" aria-label="Close Menu">
+            <span class="material-symbols-outlined text-2xl">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-6">
+          <a class="text-primary hover:text-neon-glow text-lg font-label-caps" href="#categories" id="mobile-link-mobiles">Mobiles</a>
+          <a class="text-primary hover:text-neon-glow text-lg font-label-caps" href="#categories" id="mobile-link-laptops">Laptops</a>
+          <a class="text-primary hover:text-neon-glow text-lg font-label-caps" href="#categories" id="mobile-link-tvs">TVs</a>
+          <a class="text-primary hover:text-neon-glow text-lg font-label-caps" href="#process" id="mobile-link-process">Our Process</a>
+          <a class="text-primary hover:text-neon-glow text-lg font-label-caps" href="#support" id="mobile-link-support">Support</a>
+        </div>
+      </div>
+      <button class="w-full bg-neon-glow text-white font-button-text text-button-text uppercase py-4 rounded-full text-center btn-build-yours">
+        Build Yours
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Alert Toast (Notification System) -->
+  <div class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-surface-container border border-white/10 px-6 py-4 rounded-full shadow-2xl translate-y-24 opacity-0 pointer-events-none transition-all duration-300" id="toast-alert">
+    <span class="material-symbols-outlined text-neon-glow" id="toast-icon">check_circle</span>
+    <span class="font-body-md text-sm text-primary" id="toast-message">Configuration saved successfully.</span>
+  </div>
+
+  <!-- Main JavaScript bundle -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
